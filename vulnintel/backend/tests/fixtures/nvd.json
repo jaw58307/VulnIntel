@@ -1,0 +1,8 @@
+{
+  "id": "CVE-2024-1234",
+  "published": "2024-02-01T00:00:00Z",
+  "lastModified": "2024-02-02T00:00:00Z",
+  "descriptions": [
+    {"lang": "en", "value": "A remote attacker could trigger incorrect behavior."}
+  ]
+}

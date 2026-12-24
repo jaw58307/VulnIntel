@@ -1,0 +1,7 @@
+{
+  "cveID": "CVE-2024-1234",
+  "vulnerabilityName": "Example Product Vulnerability",
+  "shortDescription": "An example vulnerability affecting Example Product.",
+  "dateAdded": "2024-02-03",
+  "dueDate": "2024-02-24"
+}

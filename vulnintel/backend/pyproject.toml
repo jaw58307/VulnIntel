@@ -1,0 +1,57 @@
+[project]
+name = "vulnintel-backend"
+version = "0.6.0"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic==1.14.1",
+  "fastapi==0.115.8",
+  "httpx==0.28.1",
+  "pgvector==0.3.6",
+  "psycopg[binary]==3.2.4",
+  "pydantic-settings==2.7.1",
+  "redis==5.2.1",
+  "sqlalchemy==2.0.38",
+  "uvicorn[standard]==0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "bandit==1.8.2",
+  "httpx==0.28.1",
+  "hypothesis==6.125.2",
+  "mypy==1.14.1",
+  "pip-audit==2.7.3",
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "ruff==0.9.6",
+]
+ml = [
+  "mlflow==2.20.2",
+  "pandas==2.2.3",
+  "scikit-learn==1.6.1",
+  "xgboost==2.1.4",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["migrations"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --cov=app --cov-report=term-missing --cov-fail-under=85"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
